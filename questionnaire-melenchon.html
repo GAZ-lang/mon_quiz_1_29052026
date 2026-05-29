@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Et si Mélenchon était président ? · Sondage investisseurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #C0392B;
+    --red-dark: #922B21;
+    --red-light: #FADBD8;
+    --red-mid: #E74C3C;
+    --ink: #1A1A2E;
+    --muted: #7F8C8D;
+    --border: #E8E8E8;
+    --surface: #FAFAFA;
+    --white: #FFFFFF;
+    --gold: #D4AC0D;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    position: relative;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(192,57,43,0.18) 0%, transparent 70%),
+      var(--ink);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.025) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.025) 40px);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red-mid);
+    border: 1px solid rgba(192,57,43,0.4);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 2rem;
+    display: inline-block;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 720px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 em { font-style: normal; color: var(--red-mid); }
+
+  .hero-sub {
+    margin-top: 1.25rem;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-meta {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-meta span {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-meta span::before { content: '·'; color: var(--red-mid); }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* ── QUIZ ── */
+  .quiz-section {
+    display: none;
+    min-height: 100vh;
+    padding: 3rem 1.5rem 5rem;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .quiz-section.active { display: block; }
+
+  .quiz-inner { max-width: 680px; margin: 0 auto; }
+
+  .progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    padding-top: 1rem;
+  }
+
+  .progress-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .progress-fraction {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--red);
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 99px;
+    margin-bottom: 3rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--red);
+    border-radius: 99px;
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  .q-block { display: none; animation: fadeUp 0.4s ease both; }
+  .q-block.active { display: block; }
+
+  .q-category {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .q-category::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--red);
+  }
+
+  .q-text {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .q-context {
+    background: #FEF9E7;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px;
+    font-size: 0.8rem;
+    color: #7D6608;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2.5rem; }
+
+  .opt {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    line-height: 1.5;
+    width: 100%;
+  }
+
+  .opt:hover { border-color: rgba(192,57,43,0.4); background: #FDF2F0; transform: translateX(3px); }
+  .opt.selected { border-color: var(--red); background: var(--red-light); color: var(--red-dark); }
+
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .opt.selected .opt-radio { border-color: var(--red); background: var(--red); }
+  .opt.selected .opt-radio::after {
+    content: '';
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: white;
+  }
+
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .btn-prev {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    padding: 11px 20px;
+    border-radius: 4px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .btn-prev:hover { border-color: var(--ink); color: var(--ink); }
+
+  .btn-next {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 4px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s, opacity 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-next:hover:not(:disabled) { background: var(--red-dark); transform: translateX(2px); }
+  .btn-next:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+  /* ── RÉSULTAT ── */
+  .result-section {
+    display: none;
+    min-height: 100vh;
+    background: var(--ink);
+    color: var(--white);
+    padding: 4rem 1.5rem 5rem;
+  }
+
+  .result-section.active { display: block; }
+  .result-inner { max-width: 680px; margin: 0 auto; }
+
+  .result-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red-mid);
+    margin-bottom: 1rem;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .result-profile-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+    animation: fadeUp 0.5s 0.05s ease both;
+  }
+
+  .result-profile-name span { color: var(--red-mid); }
+
+  .result-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.75;
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.5s 0.1s ease both;
+  }
+
+  .answers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.5s 0.15s ease both;
+  }
+
+  .answer-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .answer-card-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 6px;
+  }
+
+  .answer-card-val { font-size: 0.85rem; color: rgba(255,255,255,0.85); line-height: 1.4; }
+
+  .strategies-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1rem;
+    animation: fadeUp 0.5s 0.2s ease both;
+  }
+
+  .strategies { display: flex; flex-direction: column; gap: 10px; animation: fadeUp 0.5s 0.25s ease both; }
+
+  .strategy {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 16px 18px;
+    transition: border-color 0.2s;
+  }
+
+  .strategy:hover { border-color: rgba(192,57,43,0.4); }
+
+  .strategy-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--red-mid);
+    min-width: 22px;
+    padding-top: 2px;
+  }
+
+  .strategy-text { font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+
+  .strategy-text strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+
+  .result-footer {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    animation: fadeUp 0.5s 0.3s ease both;
+  }
+
+  .btn-restart {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.65);
+    padding: 11px 22px;
+    border-radius: 4px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .btn-restart:hover { border-color: rgba(255,255,255,0.6); color: white; }
+  .share-note { font-size: 0.78rem; color: rgba(255,255,255,0.3); font-style: italic; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .answers-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <span class="hero-tag">Sondage · Finance & politique</span>
+  <h1>Et si <em>Mélenchon</em> était président ?</h1>
+  <p class="hero-sub">Son programme cible directement ta flat tax, ton PEA, ton assurance-vie et tes plus-values. Comment réagirais-tu vraiment ?</p>
+  <div class="hero-meta">
+    <span>4 questions</span>
+    <span>~1 minute</span>
+    <span>Résultats immédiats</span>
+    <span>Anonyme</span>
+  </div>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="startQuiz()">
+      Commencer le sondage
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <div class="progress-header">
+      <span class="progress-label">Sondage investisseurs</span>
+      <span class="progress-fraction" id="prog-fraction">1 / 4</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+
+    <!-- Q1 -->
+    <div class="q-block active" id="q1">
+      <div class="q-category">Fiscalité</div>
+      <p class="q-text">Si la flat tax (PFU 31,4 %) était supprimée, quelle serait ta première réaction ?</p>
+      <div class="q-context">⚠️ Programme LFI : supprimer la flat tax et imposer les revenus du capital comme ceux du travail — potentiellement jusqu'à 62,2 % (tranche IR 45 % + prélèvements sociaux 17,2 %). Actuellement la PFU est de 31,4 % : 12,8 % d'IR + 17,2 % de prélèvements sociaux + 0,4 % de contribution exceptionnelle sur les hauts revenus.</div>
+      <div class="options">
+        <button class="opt" onclick="pick(this,1,0,'Maximisation PEA / PER avant application')"><div class="opt-radio"></div>Je maximise immédiatement mon PEA et mon PER avant l'entrée en vigueur</button>
+        <button class="opt" onclick="pick(this,1,1,'Création d\'une holding ou structure juridique')"><div class="opt-radio"></div>Je crée une holding ou structure juridique pour loger mes actifs</button>
+        <button class="opt" onclick="pick(this,1,2,'Bascule vers actifs alternatifs (crypto, or, immo)')"><div class="opt-radio"></div>Je bascule vers des actifs moins taxables : crypto, or, immo physique</button>
+        <button class="opt" onclick="pick(this,1,3,'Bilan patrimonial complet avec un conseiller fiscal')"><div class="opt-radio"></div>Je fais un bilan patrimonial complet avec un conseiller fiscal pour identifier toutes les niches légales restantes</button>
+      </div>
+      <div class="nav-row">
+        <span></span>
+        <button class="btn-next" id="next1" disabled onclick="goTo(2)">
+          Suivant <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-block" id="q2">
+      <div class="q-category">Exil fiscal</div>
+      <p class="q-text">LFI veut rétablir l'exit tax et instaurer un impôt universel sur les Français à l'étranger. Tu envisagerais quand même de partir ?</p>
+      <div class="q-context">⚠️ Programme LFI : impôt universel sur les revenus quel que soit le pays de résidence + rétablissement de l'exit tax supprimée par Macron. Partir ne suffirait plus à échapper à l'imposition française.</div>
+      <div class="options">
+        <button class="opt" onclick="pick(this,2,0,'Exil planifié — Portugal, Dubaï, Belgique, Suisse')"><div class="opt-radio"></div>Oui, j'ai déjà un pays en tête — Portugal, Dubaï, Belgique, Suisse</button>
+        <button class="opt" onclick="pick(this,2,1,'Départ conditionnel selon le niveau de taxation réel')"><div class="opt-radio"></div>J'y penserais sérieusement selon le niveau réel de taxation</button>
+        <button class="opt" onclick="pick(this,2,2,'Reste en France et optimisation légale sur place')"><div class="opt-radio"></div>Non, je reste et j'optimise légalement sur place</button>
+        <button class="opt" onclick="pick(this,2,3,'Reste — famille, réseau, vie en France')"><div class="opt-radio"></div>Non, famille, réseau, vie ici — je ne pars pas</button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-prev" onclick="goTo(1)">← Retour</button>
+        <button class="btn-next" id="next2" disabled onclick="goTo(3)">
+          Suivant <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-block" id="q3">
+      <div class="q-category">Portefeuille actions</div>
+      <p class="q-text">ISF, taxe sur les transactions financières, remise en cause du PEA… est-ce que tu vendrais tes actions ?</p>
+      <div class="q-context">⚠️ Programme LFI : ISF renforcé estimé dès 800 000 € de patrimoine, taxe sur chaque transaction boursière, niches fiscales (dont PEA et assurance-vie) dans le collimateur.</div>
+      <div class="options">
+        <button class="opt" onclick="pick(this,3,0,'Vente totale avant application des lois')"><div class="opt-radio"></div>Oui, je liquide tout avant l'entrée en vigueur des nouvelles lois</button>
+        <button class="opt" onclick="pick(this,3,1,'Vente partielle et réallocation vers d\'autres actifs')"><div class="opt-radio"></div>Je vends partiellement et je réalloue vers d'autres actifs</button>
+        <button class="opt" onclick="pick(this,3,2,'DCA long terme — la politique ne change pas ma stratégie')"><div class="opt-radio"></div>Non, le DCA long terme prime sur la politique — je continue d'accumuler</button>
+        <button class="opt" onclick="pick(this,3,3,'Consolidation en ETF larges domiciliés en Irlande')"><div class="opt-radio"></div>Je consolide mes positions en ETF larges domiciliés en Irlande — moins de lignes, moins d'exposition individuelle, et une fiscalité hors cadre franco-français</button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-prev" onclick="goTo(2)">← Retour</button>
+        <button class="btn-next" id="next3" disabled onclick="goTo(4)">
+          Suivant <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-block" id="q4">
+      <div class="q-category">Finance décentralisée</div>
+      <p class="q-text">Face à la fiscalité et au contrôle des exchanges (KYC), irais-tu vers la finance décentralisée ?</p>
+      <div class="q-context">⚠️ La suppression de la flat tax toucherait aussi les plus-values crypto (actuellement 31,4 % PFU). De plus, les exchanges centralisés (Binance, Kraken, Coinbase) sont soumis au KYC et transmettent les données à l'administration fiscale française. La DeFi non-custodiale est le seul angle encore hors traçabilité directe — mais elle comporte ses propres risques.</div>
+      <div class="options">
+        <button class="opt" onclick="pick(this,4,0,'100 % DeFi non-custodiale — pas de KYC, pas de traçabilité directe')"><div class="opt-radio"></div>Oui, je passe en DeFi non-custodiale uniquement — pas de KYC, pas de traçabilité directe</button>
+        <button class="opt" onclick="pick(this,4,1,'Hausse de la part crypto mais sur exchanges KYC')"><div class="opt-radio"></div>Partiellement — j'augmente ma part crypto mais je reste sur des exchanges KYC</button>
+        <button class="opt" onclick="pick(this,4,2,'Non — exchanges KYC suffisent pour rester en règle')"><div class="opt-radio"></div>Non, trop risqué — les exchanges KYC me suffisent pour rester en règle</button>
+        <button class="opt" onclick="pick(this,4,3,'Non — même la DeFi finira régulée')"><div class="opt-radio"></div>Non, même la DeFi finira régulée — la fiscalité crypto est inévitable</button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-prev" onclick="goTo(3)">← Retour</button>
+        <button class="btn-next" id="next4" disabled onclick="showResult()">
+          Voir mon profil <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RÉSULTAT -->
+<section class="result-section" id="result">
+  <div class="result-inner">
+    <p class="result-eyebrow">Ton profil d'investisseur</p>
+    <h2 class="result-profile-name" id="res-name">—</h2>
+    <p class="result-desc" id="res-desc">—</p>
+    <div class="answers-grid" id="res-answers"></div>
+    <p class="strategies-title">3 stratégies concrètes à mettre en place dès maintenant</p>
+    <div class="strategies" id="res-strategies"></div>
+    <div class="result-footer">
+      <button class="btn-restart" onclick="restart()">← Recommencer</button>
+      <span class="share-note">Partagez ce sondage à vos contacts investisseurs</span>
+    </div>
+  </div>
+</section>
+
+<script>
+var answers = {};
+
+var profiles = [
+  {
+    id: 'optimizer',
+    name: 'L\'<span>Optimiseur</span> discret',
+    desc: 'Tu joues à fond les enveloppes fiscales légales avant de t\'affoler. PEA, PER, holding, bilan patrimonial : tu maîtrises les outils existants et tu agis dans le cadre légal. Pragmatique et méthodique, tu ne fuis pas — tu t\'adaptes.',
+    strategies: [
+      { title: 'Maximiser les enveloppes avant tout changement', text: 'Plafond PEA (150 000 €) et versements PER au maximum dès maintenant. En cas de suppression de la flat tax, les gains dans ces enveloppes restent protégés sous les règles existantes pour les versements effectués avant la réforme.' },
+      { title: 'Ouvrir une assurance-vie pour l\'antériorité fiscale', text: 'L\'avantage fiscal de l\'assurance-vie se construit sur 8 ans. Un contrat ouvert aujourd\'hui bénéficiera de ses abattements même si la fiscalité évolue. Chaque mois d\'attente est un mois d\'antériorité perdu.' },
+      { title: 'Recenser toutes ses niches fiscales restantes', text: 'PER, FCPI/FIP, groupements forestiers, investissements Outre-mer : un bilan patrimonial complet avec un conseiller fiscal identifie les dispositifs qui survivraient à une réforme LFI et permet d\'arbitrer intelligemment.' }
+    ]
+  },
+  {
+    id: 'nomad',
+    name: 'Le <span>Nomade</span> potentiel',
+    desc: 'Tu gardes un œil sur la porte de sortie. Le niveau de taxation réel déciderait de ta mobilité. Tu es avant tout pragmatique : si les chiffres ne sont plus bons, tu bouges. Mais tu sais aussi que l\'exit tax et l\'impôt universel de LFI compliquent sérieusement le départ.',
+    strategies: [
+      { title: 'Étudier les conventions fiscales bilatérales', text: 'Un impôt universel nécessiterait des renégociations de traités — cela prend des années. Les conventions avec le Portugal, Dubaï (pas de convention IR), la Belgique et la Suisse restent des protections légales solides à étudier maintenant, avant toute précipitation.' },
+      { title: 'Anticiper l\'exit tax sur tes titres', text: 'L\'exit tax s\'applique aux plus-values latentes sur titres de sociétés à la sortie du territoire. Si tu détiens des parts de SARL, SAS ou actions non cotées, évalue précisément l\'impact fiscal avant tout déménagement officiel.' },
+      { title: 'Construire une résidence fiscale alternative progressivement', text: 'Passer 183 jours par an dans un autre pays ne s\'improvise pas. Prépare un plan de vie réaliste : logement, centre d\'intérêts économiques, activité professionnelle. Une résidence fiscale crédible s\'anticipe sur 2 à 3 ans minimum.' }
+    ]
+  },
+  {
+    id: 'resilient',
+    name: 'Le <span>Résilient</span> DCA',
+    desc: 'La politique ne modifie pas ta stratégie long terme. Tu as compris que le DCA régulier surperforme les tentatives de timing fiscal ou politique sur la durée. Tu restes investi, tu accumules, tu fais confiance au temps et aux fondamentaux des entreprises.',
+    strategies: [
+      { title: 'Consolider vers des ETF domiciliés en Irlande', text: 'Des ETF larges (MSCI World, S&P 500) domiciliés en Irlande via Amundi, iShares ou Vanguard réduisent ton exposition à la fiscalité franco-française tout en maintenant ta stratégie DCA. Moins de lignes, moins de frais, moins de complexité fiscale.' },
+      { title: 'Documenter ta stratégie DCA par écrit', text: 'En période de turbulences politiques, les émotions poussent à des décisions irrationnelles. Un plan d\'investissement écrit — montant, fréquence, actifs cibles — sert d\'ancre psychologique pour ne pas vendre au pire moment.' },
+      { title: 'Optimiser le timing de prise de bénéfices', text: 'Si une hausse de fiscalité est annoncée, réaliser des plus-values avant l\'application de la loi est légal et judicieux. Surveille le calendrier législatif : une loi de finances rectificative s\'applique rarement rétroactivement.' }
+    ]
+  },
+  {
+    id: 'disruptor',
+    name: 'Le <span>Disrupteur</span> crypto',
+    desc: 'Tu vois Bitcoin et la DeFi comme une alternative sérieuse au système financier traditionnel. Ton plan B est déjà dans les starting-blocks. Mais attention : la DeFi non-custodiale comporte ses propres risques techniques et la réglementation européenne MiCA resserre progressivement l\'étau.',
+    strategies: [
+      { title: 'Comprendre les limites de la DeFi face au fisc', text: 'La DeFi non-custodiale échappe aujourd\'hui au KYC direct — mais les exchanges d\'entrée et de sortie (fiat ↔ crypto) restent tracés. L\'administration fiscale recroupe les flux. Tenir un registre précis de toutes tes transactions reste indispensable, même en DeFi.' },
+      { title: 'Maîtriser la traçabilité de tes transactions crypto', text: 'L\'administration fiscale peut demander l\'historique complet de tes transactions. Des outils comme Koinly ou Waltio calculent automatiquement tes plus-values selon la méthode FIFO requise en France. Une mauvaise déclaration expose à des redressements majeurs.' },
+      { title: 'Ne pas concentrer 100 % sur la crypto', text: 'Même convaincu du potentiel de la DeFi, une allocation totale reste ultra-risquée. Une correction de 70 % (comme en 2022) combinée à une pression fiscale accrue peut détruire des années d\'épargne. Une allocation raisonnée de 20 à 40 % max est une règle de prudence éprouvée.' }
+    ]
+  }
+];
+
+function startQuiz() {
+  document.getElementById('hero').style.display = 'none';
+  document.getElementById('quiz').classList.add('active');
+  updateProgress(1);
+}
+
+function pick(btn, q, idx, label) {
+  var opts = btn.closest('.options').querySelectorAll('.opt');
+  opts.forEach(function(o) { o.classList.remove('selected'); });
+  btn.classList.add('selected');
+  answers[q] = { idx: idx, label: label };
+  var nb = document.getElementById('next' + q);
+  if (nb) nb.disabled = false;
+}
+
+function goTo(n) {
+  document.querySelectorAll('.q-block').forEach(function(b) { b.classList.remove('active'); });
+  var block = document.getElementById('q' + n);
+  if (block) { block.classList.add('active'); updateProgress(n); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress(n) {
+  var pct = Math.round(((n - 1) / 4) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-fraction').textContent = n + ' / 4';
+}
+
+function showResult() {
+  document.getElementById('quiz').classList.remove('active');
+  document.getElementById('prog-fill').style.width = '100%';
+  var rs = document.getElementById('result');
+  rs.classList.add('active');
+
+  var a = answers;
+  var profile;
+
+  var exilScore  = (a[2] && a[2].idx <= 1) ? 1 : 0;
+  var cryptoFull = (a[4] && a[4].idx === 0) ? 1 : 0;
+  var cryptoPart = (a[4] && a[4].idx === 1) ? 1 : 0;
+  var etfDca     = (a[3] && (a[3].idx === 2 || a[3].idx === 3)) ? 1 : 0;
+
+  if (cryptoFull)       profile = profiles[3];
+  else if (exilScore)   profile = profiles[1];
+  else if (etfDca)      profile = profiles[2];
+  else                  profile = profiles[0];
+
+  document.getElementById('res-name').innerHTML = profile.name;
+  document.getElementById('res-desc').textContent = profile.desc;
+
+  var labels = ['Fiscalité', 'Exil fiscal', 'Actions', 'Crypto / DeFi'];
+  var html = '';
+  for (var i = 1; i <= 4; i++) {
+    if (answers[i]) {
+      html += '<div class="answer-card"><div class="answer-card-label">' + labels[i-1] + '</div><div class="answer-card-val">' + answers[i].label + '</div></div>';
+    }
+  }
+  document.getElementById('res-answers').innerHTML = html;
+
+  var shtml = '';
+  profile.strategies.forEach(function(s, i) {
+    shtml += '<div class="strategy"><div class="strategy-num">0' + (i+1) + '</div><div class="strategy-text"><strong>' + s.title + '</strong>' + s.text + '</div></div>';
+  });
+  document.getElementById('res-strategies').innerHTML = shtml;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restart() {
+  answers = {};
+  document.querySelectorAll('.opt').forEach(function(o) { o.classList.remove('selected'); });
+  document.querySelectorAll('.btn-next').forEach(function(b) { b.disabled = true; });
+  document.querySelectorAll('.q-block').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('q1').classList.add('active');
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('quiz').classList.add('active');
+  updateProgress(1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
